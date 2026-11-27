@@ -66,6 +66,7 @@ import celluliteTreatmentImage from "@/assets/cellulite-treatment-article.jpg";
 import anemiaHeartImage from "@/assets/anemia-heart-article.jpg";
 import hypothyroidismHeartImage from "@/assets/hypothyroidism-heart-article.jpg";
 import stressHeartImage from "@/assets/stress-heart-article.jpg";
+import vitaminDImage from "@/assets/vitamin-d-deficiency-article.jpg";
 
 
 export interface ArticleData {
@@ -89,6 +90,15 @@ export const allArticles: ArticleData[] = [
   // ═══════════════════════════════════════════════════════════════
   // جدیدترین مقالات (ID بالاتر = جدیدتر)
   // ═══════════════════════════════════════════════════════════════
+  {
+    id: 1139,
+    title: "کمبود ویتامین D؛ علائم، آزمایش و درمان درست",
+    description: "علائم کمبود ویتامین D، سطح طبیعی در آزمایش، خطر مصرف خودسرانه مکمل و آزمایش ویتامین D در منزل",
+    image: vitaminDImage,
+    link: "/articles/vitamin-d-deficiency",
+    category: "سلامت عمومی",
+    date: "۱۴۰۵/۰۹/۰۶"
+  },
   {
     id: 1138,
     title: "استرس و قلب؛ وقتی تنش روزمره ضربان قلب را می‌دزدد",
