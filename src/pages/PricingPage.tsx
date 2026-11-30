@@ -6,6 +6,7 @@ import FloatingContact from "@/components/FloatingContact";
 import SEOHead from "@/components/SEOHead";
 import StructuredData from "@/components/StructuredData";
 import FAQSection from "@/components/FAQSection";
+import { pricingPageRates } from "@/content/pricingRates";
 const PricingPage = () => {
   const phoneNumber = "09386117912";
   const handleCall = () => {
@@ -60,7 +61,7 @@ const PricingPage = () => {
   // ویزیت پزشک در منزل
   const doctorServices = [{
     service: "ویزیت پزشک عمومی",
-    price: "980,000"
+    price: pricingPageRates.generalPractitionerVisit.toLocaleString("en-US")
   }, {
     service: "ویزیت متخصص داخلی",
     price: "از 2,500,000"
@@ -84,7 +85,7 @@ const PricingPage = () => {
     price: "3,000,000"
   }, {
     service: "ویزیت متخصص قلب + اکو در منزل + نوار قلب در منزل",
-    price: "4,800,000"
+    price: pricingPageRates.cardiologyVisitWithEchoAndEcg.toLocaleString("en-US")
   }, {
     service: "نوار قلب در منزل",
     price: "1,300,000"
@@ -106,7 +107,7 @@ const PricingPage = () => {
     answer: "بله، تمام تعرفه‌های ما بر اساس استانداردهای وزارت بهداشت و با رعایت کامل اصول حرفه‌ای تعیین شده است. ما همچنین فاکتور رسمی برای ارائه به بیمه تکمیلی صادر می‌کنیم."
   }, {
     question: "آیا قیمت ویزیت پزشک متخصص با پزشک عمومی در منزل متفاوت است؟",
-    answer: "بله، تعرفه ویزیت پزشک عمومی ۹۸۰,۰۰۰ تومان است در حالی که تعرفه ویزیت پزشک متخصص از ۲,۰۰۰,۰۰۰ تومان شروع می‌شود و بسته به تخصص پزشک متفاوت است."
+    answer: `بله، تعرفه ویزیت پزشک عمومی ${pricingPageRates.generalPractitionerVisit.toLocaleString("fa-IR")} تومان است در حالی که تعرفه ویزیت پزشک متخصص از ۲,۰۰۰,۰۰۰ تومان شروع می‌شود و بسته به تخصص پزشک متفاوت است.`
   }, {
     question: "آیا هزینه مواد مصرفی در تعرفه لحاظ شده است؟",
     answer: "خیر، هزینه مواد مصرفی مانند سرم، داروها، لوازم پانسمان و سونداژ به صورت جداگانه محاسبه و اخذ می‌شود. قیمت‌های اعلام شده فقط شامل هزینه خدمت پرستاری یا پزشکی است."
