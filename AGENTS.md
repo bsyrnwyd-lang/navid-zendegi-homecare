@@ -1,0 +1,2 @@
+# Architecture rules
+- New medical articles use a lazy-loaded page in ArticleLayout and an entry in the central article registry with a category already supported by the library; this preserves discovery and consistent navigation.

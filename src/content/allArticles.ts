@@ -67,6 +67,7 @@ import anemiaHeartImage from "@/assets/anemia-heart-article.jpg";
 import hypothyroidismHeartImage from "@/assets/hypothyroidism-heart-article.jpg";
 import stressHeartImage from "@/assets/stress-heart-article.jpg";
 import vitaminDImage from "@/assets/vitamin-d-deficiency-article.jpg";
+import womenUrinaryInfectionImage from "@/assets/women-urinary-infection-article.jpg";
 
 
 export interface ArticleData {
@@ -90,6 +91,15 @@ export const allArticles: ArticleData[] = [
   // ═══════════════════════════════════════════════════════════════
   // جدیدترین مقالات (ID بالاتر = جدیدتر)
   // ═══════════════════════════════════════════════════════════════
+  {
+    id: 1140,
+    title: "عفونت ادراری در زنان؛ علائم، درمان و آزمایش در منزل",
+    description: "سوزش و تکرر ادرار، علائم خطر عفونت کلیه، کشت ادرار و نمونه‌گیری صحیح؛ راهنمای ویزیت و آزمایش در منزل",
+    image: womenUrinaryInfectionImage,
+    link: "/articles/women-urinary-infection",
+    category: "سلامت عمومی",
+    date: "۱۴۰۵/۰۹/۰۹"
+  },
   {
     id: 1139,
     title: "کمبود ویتامین D؛ علائم، آزمایش و درمان درست",

@@ -268,6 +268,7 @@ const AnemiaHeartPage = lazy(() => import("./pages/articles/AnemiaHeartPage"));
 const HypothyroidismHeartPage = lazy(() => import("./pages/articles/HypothyroidismHeartPage"));
 const StressHeartPage = lazy(() => import("./pages/articles/StressHeartPage"));
 const VitaminDDeficiencyPage = lazy(() => import("./pages/articles/VitaminDDeficiencyPage"));
+const WomenUrinaryInfectionPage = lazy(() => import("./pages/articles/WomenUrinaryInfectionPage"));
 
 
 const queryClient = new QueryClient({
@@ -564,6 +565,7 @@ const App = () => (
                             <Route path="/articles/hypothyroidism-heart" element={<HypothyroidismHeartPage />} />
                             <Route path="/articles/stress-heart" element={<StressHeartPage />} />
                             <Route path="/articles/vitamin-d-deficiency" element={<VitaminDDeficiencyPage />} />
+                            <Route path="/articles/women-urinary-infection" element={<WomenUrinaryInfectionPage />} />
 
 
                    {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
