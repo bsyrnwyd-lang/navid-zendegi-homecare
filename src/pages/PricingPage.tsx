@@ -88,10 +88,10 @@ const PricingPage = () => {
     price: pricingPageRates.cardiologyVisitWithEchoAndEcg.toLocaleString("en-US")
   }, {
     service: "نوار قلب در منزل",
-    price: "1,300,000"
+    price: pricingPageRates.electrocardiogram.toLocaleString("en-US")
   }, {
     service: "هولتر در منزل",
-    price: "2,500,000"
+    price: pricingPageRates.holter.toLocaleString("en-US")
   }, {
     service: "ویزیت آنلاین پزشک عمومی",
     price: "150,000"
