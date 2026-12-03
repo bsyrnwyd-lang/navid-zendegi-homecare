@@ -1,257 +1,236 @@
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import FloatingContact from "@/components/FloatingContact";
-import BreadcrumbNavigation from "@/components/BreadcrumbNavigation";
+import { Link } from "react-router-dom";
+import { Phone, MessageCircle, AlertTriangle } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import SEOHead from "@/components/SEOHead";
-import palpitationsImage from "@/assets/heart-palpitations.jpg";
+import FAQSection from "@/components/FAQSection";
+import RelatedArticles from "@/components/RelatedArticles";
+import PricingInfo from "@/components/PricingInfo";
+import ArticleSchema from "@/components/ArticleSchema";
+import ArticleLayout from "@/components/ArticleLayout";
+import BreadcrumbNavigation from "@/components/BreadcrumbNavigation";
+
+import palpitationsImage from "@/assets/heart-palpitations-article.jpg";
+import psvtImage from "@/assets/psvt-article.jpg";
+import stressHeartImage from "@/assets/stress-heart-article.jpg";
+import ecgImage from "@/assets/ecg-home-service.jpg";
+
+const linkCls = "text-primary hover:underline font-semibold";
 
 const HeartPalpitationsPage = () => {
+  const handleCall = () => {
+    window.location.href = "tel:09386117912";
+  };
+  const handleWhatsApp = () => {
+    window.open("https://wa.me/989386117912", "_blank");
+  };
+
   const breadcrumbItems = [
-    { name: "خانه", url: "/" },
+    { name: "صفحه اصلی", url: "/" },
     { name: "مقالات", url: "/articles" },
     { name: "تپش قلب", url: "/articles/heart-palpitations" }
   ];
 
+  const relatedArticles = [
+    {
+      title: "PSVT؛ تشخیص و درمان تپش قلب ناگهانی در منزل",
+      description: "تاکی‌کاردی ناگهانی، علائم و راه‌های تشخیص با نوار قلب در منزل",
+      image: psvtImage,
+      link: "/articles/psvt-sudden-tachycardia",
+      category: "قلب و عروق"
+    },
+    {
+      title: "استرس و قلب؛ وقتی تنش روزمره ضربان قلب را می‌دزدد",
+      description: "رابطه استرس با تپش قلب و فشار خون و پایش قلب در منزل",
+      image: stressHeartImage,
+      link: "/articles/stress-heart",
+      category: "قلب و عروق"
+    },
+    {
+      title: "نوار قلب در منزل",
+      description: "ثبت ریتم قلب در چند دقیقه در خانه، بدون صف و ترافیک",
+      image: ecgImage,
+      link: "/articles/ecg-home",
+      category: "قلب و عروق"
+    }
+  ];
+
+  const faqItems = [
+    {
+      question: "تپش قلب چیست و چه حسی دارد؟",
+      answer: "تپش قلب یعنی آگاه شدن از ضربان قلب خود؛ به شکل ضربان تند، کوبنده، نامنظم، احساس «پرش» یا «ایستادن» قلب برای یک لحظه. ممکن است در سینه، گلو یا گردن حس شود و چند ثانیه تا چند ساعت طول بکشد."
+    },
+    {
+      question: "آیا تپش قلب همیشه خطرناک است؟",
+      answer: "خیر. بیشتر تپش‌ها به علت استرس، کافئین، کم‌خوابی، ورزش یا تب است و بی‌خطر است. اما اگر همراه با درد سینه، تنگی نفس، سرگیجه یا غش باشد، یا در کسی رخ دهد که سابقه بیماری قلبی دارد، باید فوری بررسی شود."
+    },
+    {
+      question: "چه آزمایش‌هایی علت تپش قلب را مشخص می‌کند؟",
+      answer: "نوار قلب (ECG) اولین قدم است. اگر تپش گاه‌به‌گاه باشد، هولتر ۲۴ تا ۴۸ ساعته ریتم را در زندگی روزمره ثبت می‌کند. آزمایش خون (CBC، تیروئید، الکترولیت‌ها) و در صورت نیاز اکوکاردیوگرافی هم کمک می‌کنند. همه این خدمات در منزل قابل انجام است."
+    },
+    {
+      question: "آیا خودم می‌توانم برای کنترل تپش قلب قرص بخورم؟",
+      answer: "هرگز. داروهایی مثل پروپرانولول یا آرام‌بخش‌ها اگر بدون تشخیص مصرف شوند، می‌توانند ضربان را بیش از حد کند کنند، فشار خون را پایین بیاورند یا یک آریتمی جدی را پنهان کنند. دارو فقط با تجویز پزشک."
+    },
+    {
+      question: "ساعت هوشمند برای تشخیص تپش قلب کافی است؟",
+      answer: "ساعت هوشمند می‌تواند نشانه اولیه بدهد، اما جایگزین نوار قلب استاندارد ۱۲ لید یا هولتر نیست. اگر ساعت شما هشدار ضربان نامنظم داد، نوار قلب در منزل را برای تأیید انجام دهید."
+    }
+  ];
+
   return (
-    <div className="min-h-screen bg-background">
+    <ArticleLayout>
       <SEOHead
-        title="تپش قلب؛ علل، علائم و روش‌های بررسی | راهنمای کامل تپش قلب"
-        description="راهنمای کامل تپش قلب، علل شایع، علائم خطرناک، روش‌های بررسی و خدمات هولتر در منزل - دکتر نیره مظاهری تهرانی"
-        keywords="تپش قلب، علت تپش قلب، درمان تپش قلب در منزل، هولتر ریتم قلب، خدمات پزشکی در منزل نوید زندگی"
-        canonical="https://navidzendegi.ir/articles/heart-palpitations"
+        title="تپش قلب؛ علت‌ها، چه زمانی خطرناک است و تشخیص در منزل | نوید زندگی"
+        description="علت تپش قلب چیست و کی خطرناک است؟ علائم هشدار، نقش استرس و کافئین، نوار قلب و هولتر در منزل تهران و هشدار مصرف خودسرانه دارو."
+        keywords="تپش قلب, علت تپش قلب, تپش قلب شبانه, تپش قلب خطرناک, ضربان نامنظم قلب, هولتر در منزل, نوار قلب در منزل, پزشک در منزل تهران"
+        canonical="https://navidzendegi.com/articles/heart-palpitations"
         ogType="article"
-        author="دکتر نیره مظاهری تهرانی"
-        ogImage="/logo.jpg"
       />
-      <Header />
-      <main className="pt-20 md:pt-24">
-        <div className="container mx-auto px-4 mb-4">
+
+      <ArticleSchema
+        title="تپش قلب؛ علت‌ها، چه زمانی خطرناک است و تشخیص در منزل"
+        description="راهنمای کامل تپش قلب، علائم هشدار و تشخیص با نوار قلب و هولتر در منزل"
+        publishedTime="2026-12-03"
+        modifiedTime="2026-12-03"
+        author="تیم پزشکی نوید زندگی"
+        image={palpitationsImage}
+      />
+
+      <main className="min-h-screen bg-background">
+        <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <BreadcrumbNavigation items={breadcrumbItems} />
-        </div>
-        {/* Hero Section */}
-        <section className="bg-gradient-to-br from-primary/5 via-background to-secondary/5 py-16">
-          <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto">
-              <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6 text-center">
-                تپش قلب؛ علل، علائم و روش‌های بررسی
-              </h1>
-              <div className="flex items-center justify-center gap-4 mb-8">
-                <span className="text-sm text-muted-foreground">
-                  نویسنده: دکتر نیره مظاهری تهرانی - متخصص قلب و عروق
-                </span>
-              </div>
-              <div className="rounded-2xl overflow-hidden shadow-2xl">
-                <img 
-                  src={palpitationsImage} 
-                  alt="تپش قلب - علل و روش‌های بررسی"
-                  className="w-full h-[400px] object-cover"
-                />
-              </div>
+
+          <header className="mb-8">
+            <h1 className="text-3xl sm:text-4xl font-bold text-foreground mb-4 leading-relaxed">
+              تپش قلب؛ علت‌ها، چه زمانی خطرناک است و تشخیص در منزل
+            </h1>
+            <p className="text-muted-foreground">تاریخ انتشار: ۱۲ آذر ۱۴۰۵</p>
+          </header>
+
+          <img
+            src={palpitationsImage}
+            alt="دستگاه هولتر و نوار قلب برای بررسی تپش قلب در منزل"
+            className="w-full h-auto rounded-lg mb-8"
+            width={1280}
+            height={864}
+            loading="lazy"
+          />
+
+          <div className="prose prose-lg max-w-none text-foreground leading-relaxed space-y-6">
+            <p className="text-lg">
+              «قلبم یک‌دفعه تند می‌زند»، «انگار قلبم یک لحظه می‌ایستد»؛ این‌ها از رایج‌ترین جمله‌هایی است که پزشکان می‌شنوند. تپش قلب یکی از شایع‌ترین دلایل مراجعه به پزشک است. خبر خوب این است که بیشتر موارد بی‌خطرند؛ اما تشخیص مورد بی‌خطر از مورد خطرناک فقط با بررسی درست ممکن است.
+            </p>
+
+            <section>
+              <h2 className="text-2xl font-bold text-foreground mb-4">علت‌های شایع و بی‌خطر تپش قلب</h2>
+              <ul className="list-disc list-inside space-y-2 mr-4">
+                <li><strong>استرس و اضطراب:</strong> آدرنالین ضربان را بالا می‌برد؛ مقاله <Link to="/articles/stress-heart" className={linkCls}>استرس و قلب</Link> را بخوانید.</li>
+                <li><strong>کافئین و نیکوتین:</strong> قهوه، چای پررنگ، نوشابه انرژی‌زا و سیگار؛ درباره <Link to="/articles/caffeine-heart-effects" className={linkCls}>اثر کافئین بر قلب</Link> بیشتر بدانید.</li>
+                <li><strong>کم‌خوابی، کم‌آبی بدن و تب</strong></li>
+                <li><strong>تغییرات هورمونی:</strong> بارداری، یائسگی و قاعدگی.</li>
+                <li><strong>ضربان‌های زودرس (PAC و PVC):</strong> همان حس «پرش» قلب که در بیشتر افراد سالم دیده می‌شود.</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2 className="text-2xl font-bold text-foreground mb-4">علت‌هایی که نیاز به درمان دارند</h2>
+              <ul className="list-disc list-inside space-y-2 mr-4">
+                <li><strong>آریتمی‌ها:</strong> فیبریلاسیون دهلیزی و <Link to="/articles/psvt-sudden-tachycardia" className={linkCls}>تاکی‌کاردی ناگهانی (PSVT)</Link>.</li>
+                <li><strong>پرکاری تیروئید:</strong> ضربان تند و مداوم همراه با کاهش وزن و گرمازدگی.</li>
+                <li><strong>کم‌خونی:</strong> قلب برای جبران کمبود اکسیژن تندتر می‌زند؛ مقاله <Link to="/articles/anemia-heart" className={linkCls}>کم‌خونی و قلب</Link>.</li>
+                <li><strong>افت قند خون و کمبود پتاسیم یا منیزیم</strong></li>
+                <li><strong>بیماری دریچه یا عضله قلب</strong></li>
+                <li><strong>عوارض دارویی:</strong> برخی داروهای سرماخوردگی، اسپری‌های آسم و داروهای لاغری.</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2 className="text-2xl font-bold text-foreground mb-4">تپش قلب شبانه؛ چرا شب بیشتر حس می‌شود؟</h2>
+              <p>
+                شب‌ها محیط ساکت است و هنگام دراز کشیدن به پهلوی چپ، قلب به دیواره قفسه سینه نزدیک‌تر می‌شود؛ پس ضربان راحت‌تر حس می‌شود. شام سنگین، قهوه عصرگاهی و نگرانی‌های روز هم نقش دارند. اما تپش شبانه همراه با خروپف شدید و قطع تنفس می‌تواند نشانه آپنه خواب باشد که باید بررسی شود.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="text-2xl font-bold text-foreground mb-4">تشخیص علت تپش قلب در منزل</h2>
+              <p>
+                مشکل اصلی تپش قلب این است که وقتی به مطب می‌رسید، معمولاً تمام شده است. به همین دلیل ثبت ریتم در همان زمان یا در طول زندگی روزمره ارزش زیادی دارد. نوید زندگی این خدمات را در منزل شما انجام می‌دهد:
+              </p>
+              <p>
+                <Link to="/articles/ecg-home" className={linkCls}>نوار قلب در منزل</Link>: در چند دقیقه، حتی در همان زمانی که تپش دارید.
+              </p>
+              <p>
+                <Link to="/services/holter" className={linkCls}>هولتر قلب در منزل</Link>: ثبت ریتم قلب در ۲۴ تا ۴۸ ساعت برای تپش‌های گاه‌به‌گاه. راهنمای <Link to="/articles/holter-guide" className={linkCls}>هولتر</Link> را ببینید.
+              </p>
+              <p>
+                <Link to="/services/laboratory" className={linkCls}>آزمایش خون در منزل</Link>: بررسی تیروئید، کم‌خونی و الکترولیت‌ها.
+              </p>
+              <p>
+                <Link to="/services/specialist" className={linkCls}>ویزیت متخصص در منزل</Link>: بررسی نتایج و تنظیم درمان مناسب.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="text-2xl font-bold text-foreground mb-4">تا زمان بررسی چه کنیم؟</h2>
+              <ul className="list-disc list-inside space-y-2 mr-4">
+                <li>کافئین، نوشابه انرژی‌زا و سیگار را کم کنید.</li>
+                <li>آب کافی بنوشید و ۷ تا ۸ ساعت بخوابید.</li>
+                <li>زمان، مدت و حالت تپش‌ها را یادداشت کنید؛ برای پزشک بسیار کمک‌کننده است.</li>
+                <li>هنگام تپش، چند دقیقه آرام و عمیق نفس بکشید.</li>
+              </ul>
+            </section>
+
+            <div className="border-r-4 border-red-500 pr-4 my-6">
+              <p className="font-bold text-red-700 flex items-center gap-2">
+                <AlertTriangle className="h-5 w-5" /> چه زمانی فوراً با اورژانس ۱۱۵ تماس بگیرید؟
+              </p>
+              <ul className="list-disc list-inside text-red-700 mt-2 space-y-1">
+                <li>تپش قلب همراه با درد یا فشار قفسه سینه</li>
+                <li>غش کردن یا نزدیک به غش شدن</li>
+                <li>تنگی نفس شدید یا تعریق سرد</li>
+                <li>ضربان بسیار تند که با استراحت آرام نمی‌شود</li>
+                <li>سابقه سکته قلبی، نارسایی قلب یا مرگ ناگهانی در خانواده</li>
+              </ul>
             </div>
-          </div>
-        </section>
 
-        {/* Article Content */}
-        <section className="py-16">
-          <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto">
-              <article className="prose prose-lg max-w-none">
-                <div className="space-y-6 text-foreground leading-relaxed text-lg">
-                  <p>
-                    تپش قلب به حالتی گفته می‌شود که ضربان قلب بیش از حد نرمال یا نامنظم باشد.
-                    گاهی فرد احساس می‌کند که قلبش به‌شدت می‌تپد، در گلو ضربان دارد یا ضربان قلبش "می‌کوبد".
-                    این احساس ممکن است موقت باشد یا نشانه‌ای از یک مشکل قلبی زمینه‌ای باشد.
-                  </p>
+            <section>
+              <h2 className="text-2xl font-bold text-foreground mb-4">منابع</h2>
+              <ul className="list-disc list-inside space-y-2 mr-4">
+                <li>NHS: Heart palpitations</li>
+                <li>American Heart Association: Palpitations</li>
+                <li>Mayo Clinic: Heart palpitations – Symptoms and causes</li>
+              </ul>
+            </section>
 
-                  <h2 className="text-3xl font-bold text-foreground mt-12 mb-6">علل شایع تپش قلب</h2>
-                  <p>
-                    تپش قلب می‌تواند در نتیجه‌ی عوامل ساده و موقتی ایجاد شود، از جمله:
-                  </p>
+            <p className="border-r-4 border-yellow-500 pr-4 text-yellow-800 font-medium">
+              ⚠️ هشدار: این مقاله جنبه آموزشی دارد و جایگزین مشاوره پزشکی نیست. از مصرف خودسرانه داروهای قلبی، بتابلاکرها یا آرام‌بخش‌ها برای کنترل تپش قلب و هرگونه خوددرمانی خودداری کنید.
+            </p>
 
-                  <div className="bg-blue-50 dark:bg-blue-900/20 p-6 rounded-lg my-6">
-                    <ul className="space-y-3">
-                      <li className="flex items-start gap-2">
-                        <span className="text-blue-600 dark:text-blue-400 mt-1">☕</span>
-                        <span>مصرف زیاد <strong>کافئین</strong> (قهوه، چای پررنگ، نوشابه انرژی‌زا)</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <span className="text-blue-600 dark:text-blue-400 mt-1">💧</span>
-                        <span><strong>کم آبی بدن</strong></span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <span className="text-blue-600 dark:text-blue-400 mt-1">🩸</span>
-                        <span><strong>کم‌خونی</strong></span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <span className="text-blue-600 dark:text-blue-400 mt-1">🤒</span>
-                        <span><strong>تب</strong> یا عفونت‌های حاد</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <span className="text-blue-600 dark:text-blue-400 mt-1">😰</span>
-                        <span><strong>استرس، اضطراب</strong> یا عصبانیت</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <span className="text-blue-600 dark:text-blue-400 mt-1">😴</span>
-                        <span><strong>بی‌خوابی</strong> یا خستگی زیاد</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <span className="text-blue-600 dark:text-blue-400 mt-1">👩</span>
-                        <span>دوره قاعدگی یا دوران یائسگی در خانم‌ها</span>
-                      </li>
-                    </ul>
-                    <p className="mt-4 text-sm text-muted-foreground">
-                      در بسیاری از این موارد، تپش قلب موقتی است و با برطرف شدن علت، از بین می‌رود.
-                    </p>
-                  </div>
-
-                  <h2 className="text-3xl font-bold text-foreground mt-12 mb-6">علل مهم‌تر و نیازمند بررسی</h2>
-                  <p>
-                    گاهی تپش قلب ناشی از شرایط مهم‌تری است که باید توسط پزشک بررسی شود، مانند:
-                  </p>
-
-                  <div className="bg-red-50 dark:bg-red-900/20 p-6 rounded-lg border-r-4 border-red-500 my-6">
-                    <ul className="space-y-3">
-                      <li className="flex items-start gap-2">
-                        <span className="text-red-600 dark:text-red-400 mt-1">⚠️</span>
-                        <span><strong>آریتمی‌های قلبی</strong> (نامنظمی ضربان قلب)</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <span className="text-red-600 dark:text-red-400 mt-1">⚠️</span>
-                        <span><strong>بیماری‌های تیروئید</strong></span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <span className="text-red-600 dark:text-red-400 mt-1">⚠️</span>
-                        <span><strong>عوارض داروها</strong> (مانند داروهای ضداحتقان، ضدافسردگی یا محرک‌ها)</span>
-                      </li>
-                    </ul>
-                    <p className="mt-4 text-foreground font-semibold">
-                      در این موارد، مراجعه به پزشک ضروری است تا علت اصلی شناسایی و درمان شود.
-                    </p>
-                  </div>
-
-                  <h2 className="text-3xl font-bold text-foreground mt-12 mb-6">راهکارهای کنترل تپش قلب</h2>
-                  <p>
-                    برای کاهش و پیشگیری از تپش قلب، رعایت چند نکته ساده بسیار کمک‌کننده است:
-                  </p>
-
-                  <div className="bg-green-50 dark:bg-green-900/20 p-6 rounded-lg my-6">
-                    <ul className="space-y-3">
-                      <li className="flex items-start gap-2">
-                        <span className="text-green-600 dark:text-green-400 mt-1">✓</span>
-                        <span>کاهش مصرف سیگار و الکل</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <span className="text-green-600 dark:text-green-400 mt-1">✓</span>
-                        <span>خواب کافی و منظم</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <span className="text-green-600 dark:text-green-400 mt-1">✓</span>
-                        <span>مدیریت استرس و اضطراب با تکنیک‌های آرام‌سازی یا مدیتیشن</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <span className="text-green-600 dark:text-green-400 mt-1">✓</span>
-                        <span>نوشیدن آب کافی در طول روز</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <span className="text-green-600 dark:text-green-400 mt-1">✓</span>
-                        <span>کاهش مصرف نوشیدنی‌های حاوی کافئین</span>
-                      </li>
-                    </ul>
-                  </div>
-
-                  <h2 className="text-3xl font-bold text-foreground mt-12 mb-6">بررسی‌های پزشکی مورد نیاز</h2>
-                  <p>
-                    در صورت مراجعه به پزشک، ممکن است برای بررسی علت تپش قلب، آزمایش‌ها و تست‌های زیر انجام شود:
-                  </p>
-
-                  <div className="bg-muted/30 p-6 rounded-lg my-6">
-                    <ul className="space-y-3">
-                      <li className="flex items-start gap-3">
-                        <span className="text-primary font-bold">•</span>
-                        <span><strong>نوار قلب (ECG)</strong> برای بررسی ریتم قلب</span>
-                      </li>
-                      <li className="flex items-start gap-3">
-                        <span className="text-primary font-bold">•</span>
-                        <span><strong>اکو قلب (Echocardiography)</strong> برای ارزیابی عملکرد عضله و دریچه‌های قلب</span>
-                      </li>
-                      <li className="flex items-start gap-3">
-                        <span className="text-primary font-bold">•</span>
-                        <span><strong>هولتر مانیتورینگ ۲۴ یا ۴۸ ساعته</strong> برای ثبت ضربان‌های نامنظم در طول شبانه‌روز</span>
-                      </li>
-                      <li className="flex items-start gap-3">
-                        <span className="text-primary font-bold">•</span>
-                        <span><strong>آزمایش خون و چکاپ کامل</strong> برای بررسی تیروئید، کم‌خونی و سایر عوامل</span>
-                      </li>
-                    </ul>
-                  </div>
-
-                  <h2 className="text-3xl font-bold text-foreground mt-12 mb-6">خدمات هولتر و بررسی تپش قلب در منزل</h2>
-                  <div className="bg-primary/5 p-6 rounded-lg border-r-4 border-primary my-6">
-                    <p className="text-foreground">
-                      مرکز نوید زندگی با بهره‌گیری از تجهیزات تخصصی، امکان نصب هولتر فشار و ریتم قلب در منزل را فراهم کرده است.
-                      این خدمات به شما کمک می‌کند تا بدون نیاز به مراجعه به مراکز شلوغ، علت تپش قلب خود را در منزل بررسی کرده و نتایج را مستقیماً برای پزشک دریافت کنید.
-                    </p>
-                  </div>
-                </div>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        {/* 24/7 Contact Section */}
-        <section className="bg-primary/5 py-8 border-t border-border">
-          <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto">
-              <div className="flex items-center justify-center gap-4 text-center">
-                <div className="flex items-center gap-2">
-                  <div className="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
-                    <svg className="w-5 h-5 text-primary-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                    </svg>
-                  </div>
-                  <div>
-                    <p className="font-semibold text-foreground">مشاوره تپش قلب ۲۴ ساعته</p>
-                    <a href="tel:+989386117912" className="text-primary font-bold hover:text-primary/80 transition-colors">
-                      ۰۹۳۸۶۱۱۷۹۱۲
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* CTA Section */}
-        <section className="bg-muted/30 py-16">
-          <div className="container mx-auto px-4">
-            <div className="text-center max-w-2xl mx-auto">
-              <h2 className="text-3xl font-bold text-foreground mb-6">
-                نیاز به هولتر و بررسی تپش قلب دارید؟
-              </h2>
-              <p className="text-lg text-muted-foreground mb-8">
-                تیم پزشکی نوید زندگی آماده ارائه خدمات هولتر و بررسی تپش قلب در منزل شما است
+            <section className="mt-8 text-center">
+              <h2 className="text-2xl font-bold text-foreground mb-4">تپش قلب دارید؟ بررسی را به خانه بیاورید</h2>
+              <p className="mb-6">
+                نوار قلب، هولتر، آزمایش خون و ویزیت پزشک در منزل شما در تهران. همین حالا تماس بگیرید:{" "}
+                <a href="tel:09386117912" className={linkCls}>۰۹۳۸۶۱۱۷۹۱۲</a>
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <a 
-                  href="/contact"
-                  className="inline-flex items-center justify-center px-6 py-3 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors font-medium"
-                >
-                  تماس با ما
-                </a>
-                <a 
-                  href="/cardiology"
-                  className="inline-flex items-center justify-center px-6 py-3 border border-border rounded-lg hover:bg-muted transition-colors font-medium"
-                >
-                  خدمات قلبی
-                </a>
+                <Button onClick={handleCall} className="bg-green-600 hover:bg-green-700 text-white" size="lg">
+                  <Phone className="ml-2 h-5 w-5" />
+                  تماس: ۰۹۳۸۶۱۱۷۹۱۲
+                </Button>
+                <Button onClick={handleWhatsApp} className="bg-emerald-600 hover:bg-emerald-700 text-white" size="lg">
+                  <MessageCircle className="ml-2 h-5 w-5" />
+                  مشاوره واتساپ
+                </Button>
               </div>
-            </div>
+            </section>
           </div>
-        </section>
+
+          <FAQSection faqs={faqItems} />
+          <RelatedArticles articles={relatedArticles} />
+          <PricingInfo />
+        </article>
       </main>
-      <Footer />
-      <FloatingContact />
-    </div>
+    </ArticleLayout>
   );
 };
 

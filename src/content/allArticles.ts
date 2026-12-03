@@ -66,6 +66,7 @@ import celluliteTreatmentImage from "@/assets/cellulite-treatment-article.jpg";
 import anemiaHeartImage from "@/assets/anemia-heart-article.jpg";
 import hypothyroidismHeartImage from "@/assets/hypothyroidism-heart-article.jpg";
 import stressHeartImage from "@/assets/stress-heart-article.jpg";
+import heartPalpitationsImage from "@/assets/heart-palpitations-article.jpg";
 import vitaminDImage from "@/assets/vitamin-d-deficiency-article.jpg";
 import womenUrinaryInfectionImage from "@/assets/women-urinary-infection-article.jpg";
 
@@ -91,6 +92,15 @@ export const allArticles: ArticleData[] = [
   // ═══════════════════════════════════════════════════════════════
   // جدیدترین مقالات (ID بالاتر = جدیدتر)
   // ═══════════════════════════════════════════════════════════════
+  {
+    id: 1141,
+    title: "تپش قلب؛ علت‌ها، چه زمانی خطرناک است و تشخیص در منزل",
+    description: "علت‌های تپش قلب، تپش شبانه، علائم هشدار و تشخیص با نوار قلب و هولتر در منزل؛ هشدار مصرف خودسرانه دارو",
+    image: heartPalpitationsImage,
+    link: "/articles/heart-palpitations",
+    category: "قلب و عروق",
+    date: "۱۴۰۵/۰۹/۱۲"
+  },
   {
     id: 1140,
     title: "عفونت ادراری در زنان؛ علائم، درمان و آزمایش در منزل",
