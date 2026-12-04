@@ -15,7 +15,7 @@ const Hero = memo(() => {
   }, []);
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-background to-muted">
+    <section className="relative min-h-[85vh] md:min-h-[80vh] flex items-center justify-center overflow-hidden bg-gradient-to-br from-background to-muted">
       <div className="absolute inset-0 z-0">
         <img 
           src={doctorPatientImage} 

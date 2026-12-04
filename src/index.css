@@ -182,3 +182,31 @@
     @apply text-lg text-muted-foreground text-center mb-12 max-w-2xl mx-auto;
   }
 }
+
+/* Homepage visual tidy-up: simple, borderless, consistent rhythm (scoped to the homepage only) */
+@layer components {
+  .home-tidy > section,
+  .home-tidy > * > section {
+    @apply py-14 md:py-20;
+  }
+  .home-tidy .medical-section {
+    @apply px-4;
+  }
+  .home-tidy .section-title {
+    @apply leading-snug;
+  }
+  .home-tidy .section-subtitle {
+    @apply mb-10;
+  }
+  .home-tidy .container {
+    @apply max-w-6xl;
+  }
+  .home-tidy .rounded-lg.border,
+  .home-tidy .medical-card {
+    @apply border-0 shadow-none bg-transparent hover:shadow-none;
+  }
+  .home-tidy #contact .medical-card,
+  .home-tidy .border-primary\/20 {
+    @apply border-0;
+  }
+}

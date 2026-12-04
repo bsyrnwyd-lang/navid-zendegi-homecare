@@ -25,9 +25,9 @@ const Index = () => {
       />
       <OrganizationSchema />
       <Header />
-      <main className="pt-16 md:pt-20">
+      <main className="home-tidy pt-16 md:pt-20">
         <Hero />
-        <PricingInfo />
+        <div className="container mx-auto px-4 max-w-5xl py-8"><PricingInfo /></div>
         <Services />
         <SEOContent />
         <AreasServed />
