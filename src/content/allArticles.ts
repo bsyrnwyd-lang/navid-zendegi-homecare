@@ -67,6 +67,7 @@ import anemiaHeartImage from "@/assets/anemia-heart-article.jpg";
 import hypothyroidismHeartImage from "@/assets/hypothyroidism-heart-article.jpg";
 import stressHeartImage from "@/assets/stress-heart-article.jpg";
 import heartPalpitationsImage from "@/assets/heart-palpitations-article.jpg";
+import legSwellingImage from "@/assets/leg-swelling-heart-article.jpg";
 import vitaminDImage from "@/assets/vitamin-d-deficiency-article.jpg";
 import womenUrinaryInfectionImage from "@/assets/women-urinary-infection-article.jpg";
 
@@ -89,6 +90,15 @@ export interface ArticleData {
  * 3. ID را یکی بیشتر از بالاترین عدد (در حال حاضر 1128) قرار دهید
  */
 export const allArticles: ArticleData[] = [
+  {
+    id: 1142,
+    title: "ورم پا و قلب؛ کی ورم پا نشانه نارسایی قلب است؟",
+    description: "تفاوت ورم قلبی با ورم کلیوی، وریدی و دارویی، علائم هشدار و بررسی با اکو و آزمایش در منزل؛ هشدار مصرف خودسرانه ادرارآور",
+    image: legSwellingImage,
+    link: "/articles/leg-swelling-heart",
+    category: "قلب و عروق",
+    date: "۱۴۰۵/۰۹/۱۷"
+  },
   // ═══════════════════════════════════════════════════════════════
   // جدیدترین مقالات (ID بالاتر = جدیدتر)
   // ═══════════════════════════════════════════════════════════════
