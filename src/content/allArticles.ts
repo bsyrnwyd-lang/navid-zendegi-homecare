@@ -67,6 +67,7 @@ import anemiaHeartImage from "@/assets/anemia-heart-article.jpg";
 import hypothyroidismHeartImage from "@/assets/hypothyroidism-heart-article.jpg";
 import stressHeartImage from "@/assets/stress-heart-article.jpg";
 import heartPalpitationsImage from "@/assets/heart-palpitations-article.jpg";
+import heartFailureHomeCareImage from "@/assets/heart-failure-home-care-article.jpg";
 import legSwellingImage from "@/assets/leg-swelling-heart-article.jpg";
 import vitaminDImage from "@/assets/vitamin-d-deficiency-article.jpg";
 import womenUrinaryInfectionImage from "@/assets/women-urinary-infection-article.jpg";
@@ -90,6 +91,15 @@ export interface ArticleData {
  * 3. ID را یکی بیشتر از بالاترین عدد (در حال حاضر 1128) قرار دهید
  */
 export const allArticles: ArticleData[] = [
+  {
+    id: 1143,
+    title: "نارسایی قلبی (هارت فیلر)؛ علائم، درمان و مراقبت در منزل",
+    description: "هارت فیلر چیست؟ علائم هشدار، نقش اکو و EF، درمان و پایش روزانه؛ ویزیت متخصص قلب و آزمایش در منزل برای بیمار پایدار",
+    image: heartFailureHomeCareImage,
+    link: "/articles/heart-failure-home-care",
+    category: "قلب و عروق",
+    date: "۱۴۰۴/۰۹/۱۹"
+  },
   {
     id: 1142,
     title: "ورم پا و قلب؛ کی ورم پا نشانه نارسایی قلب است؟",
