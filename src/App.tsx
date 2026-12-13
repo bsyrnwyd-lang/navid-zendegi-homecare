@@ -88,6 +88,7 @@ const PostAngiographyMedicationsPage = lazy(() => import("./pages/articles/PostA
 const AngiographyRecoveryTimePage = lazy(() => import("./pages/articles/AngiographyRecoveryTimePage"));
 const PostAngiographyLiftingPage = lazy(() => import("./pages/articles/PostAngiographyLiftingPage"));
 const HeartFailureHomeCarePage = lazy(() => import("./pages/articles/HeartFailureHomeCarePage"));
+const OrthostaticHypotensionPage = lazy(() => import("./pages/articles/OrthostaticHypotensionPage"));
 const LegSwellingHeartPage = lazy(() => import("./pages/articles/LegSwellingHeartPage"));
 const HeartPalpitationsPage = lazy(() => import("./pages/articles/HeartPalpitationsPage"));
 const WarfarinPage = lazy(() => import("./pages/articles/WarfarinPage"));
@@ -388,6 +389,7 @@ const App = () => (
            <Route path="/articles/post-angiography-lifting" element={<PostAngiographyLiftingPage />} />
            <Route path="/articles/heart-palpitations" element={<HeartPalpitationsPage />} />
            <Route path="/articles/heart-failure-home-care" element={<HeartFailureHomeCarePage />} />
+           <Route path="/articles/orthostatic-hypotension" element={<OrthostaticHypotensionPage />} />
            <Route path="/articles/leg-swelling-heart" element={<LegSwellingHeartPage />} />
             <Route path="/articles/warfarin" element={<WarfarinPage />} />
             <Route path="/articles/diabetes-pregnancy" element={<DiabetesPregnancyPage />} />

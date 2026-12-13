@@ -68,6 +68,7 @@ import hypothyroidismHeartImage from "@/assets/hypothyroidism-heart-article.jpg"
 import stressHeartImage from "@/assets/stress-heart-article.jpg";
 import heartPalpitationsImage from "@/assets/heart-palpitations-article.jpg";
 import heartFailureHomeCareImage from "@/assets/heart-failure-home-care-article.jpg";
+import orthostaticHypotensionImage from "@/assets/orthostatic-hypotension-article.jpg";
 import legSwellingImage from "@/assets/leg-swelling-heart-article.jpg";
 import vitaminDImage from "@/assets/vitamin-d-deficiency-article.jpg";
 import womenUrinaryInfectionImage from "@/assets/women-urinary-infection-article.jpg";
@@ -91,6 +92,15 @@ export interface ArticleData {
  * 3. ID را یکی بیشتر از بالاترین عدد (در حال حاضر 1128) قرار دهید
  */
 export const allArticles: ArticleData[] = [
+  {
+    id: 1144,
+    title: "افت فشار هنگام ایستادن؛ علت سیاهی رفتن چشم و بررسی در منزل",
+    description: "علت سرگیجه هنگام بلند شدن، افت فشار وضعیتی، علائم خطر و پیشگیری از زمین خوردن؛ ویزیت و بررسی فشار خون در منزل",
+    image: orthostaticHypotensionImage,
+    link: "/articles/orthostatic-hypotension",
+    category: "قلب و عروق",
+    date: "۱۴۰۴/۰۹/۲۲"
+  },
   {
     id: 1143,
     title: "نارسایی قلبی (هارت فیلر)؛ علائم، درمان و مراقبت در منزل",
