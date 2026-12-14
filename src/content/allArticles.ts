@@ -69,6 +69,7 @@ import stressHeartImage from "@/assets/stress-heart-article.jpg";
 import heartPalpitationsImage from "@/assets/heart-palpitations-article.jpg";
 import heartFailureHomeCareImage from "@/assets/heart-failure-home-care-article.jpg";
 import orthostaticHypotensionImage from "@/assets/orthostatic-hypotension-article.jpg";
+import infantRefluxImage from "@/assets/infant-reflux-article.jpg";
 import legSwellingImage from "@/assets/leg-swelling-heart-article.jpg";
 import vitaminDImage from "@/assets/vitamin-d-deficiency-article.jpg";
 import womenUrinaryInfectionImage from "@/assets/women-urinary-infection-article.jpg";
@@ -92,6 +93,15 @@ export interface ArticleData {
  * 3. ID را یکی بیشتر از بالاترین عدد (در حال حاضر 1128) قرار دهید
  */
 export const allArticles: ArticleData[] = [
+  {
+    id: 1145,
+    title: "رفلاکس نوزادان؛ علائم، درمان و مراقبت ایمن در منزل",
+    description: "تفاوت بالا آوردن طبیعی شیر با استفراغ خطرناک، رفلاکس پنهان، تغذیه و خواب ایمن و ارزیابی پزشک اطفال در منزل",
+    image: infantRefluxImage,
+    link: "/articles/infant-reflux",
+    category: "اطفال",
+    date: "۱۴۰۴/۰۹/۲۳"
+  },
   {
     id: 1144,
     title: "افت فشار هنگام ایستادن؛ علت سیاهی رفتن چشم و بررسی در منزل",
